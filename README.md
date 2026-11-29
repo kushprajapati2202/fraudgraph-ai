@@ -42,7 +42,16 @@ bash scripts/wsl/serve.sh
 ```
 
 ### Native Windows (only where installing Python and Node is allowed)
-Install Python 3.12 and Node 20+, then add `-Native` to any command, for example `.\scripts\windows\fg.ps1 setup -Native` and `.\scripts\windows\fg.ps1 dev -Native`. This mode uses `.venv\` in the repo.
+For Windows machines without WSL. Install Python 3.12 and Node 20+ once (or download them from python.org and nodejs.org; tick *Add python.exe to PATH*), then open a new PowerShell window:
+```powershell
+winget install -e --id Python.Python.3.12
+winget install -e --id OpenJS.NodeJS.LTS
+
+.\scripts\windows\fg.ps1 setup -Native   # venv in .venv\, pip + npm install, dataset, .env
+.\scripts\windows\fg.ps1 dev -Native     # then open http://127.0.0.1:5173
+.\scripts\windows\fg.ps1 check -Native   # tests + typecheck + build
+```
+This mode uses `.venv\` in the repo.
 
 `frontend/node_modules` contains platform-specific binaries (esbuild). The setup scripts record which platform installed it and reinstall automatically when you switch between WSL and native Windows.
 

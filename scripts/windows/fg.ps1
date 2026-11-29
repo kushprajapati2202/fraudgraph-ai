@@ -90,10 +90,11 @@ switch ($Command) {
         if (-not (Test-Path .env)) { Copy-Item .env.example .env; Write-Host "Created .env (add GEMINI_API_KEY to enable Gemini)" }
     }
     "api" { & $venvPy -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload --reload-dir backend }
-    "web" { Assert-Node; Push-Location frontend; try { npm run dev } finally { Pop-Location } }
+    # --host 127.0.0.1: otherwise Vite may bind only to ::1 and http://127.0.0.1:5173 does not answer.
+    "web" { Assert-Node; Push-Location frontend; try { npm run dev -- --host 127.0.0.1 } finally { Pop-Location } }
     "dev" {
         $api = Start-Process -FilePath $venvPy -ArgumentList "-m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload --reload-dir backend" -PassThru -NoNewWindow
-        try { Assert-Node; Push-Location frontend; npm run dev } finally { Pop-Location; Stop-Process -Id $api.Id -ErrorAction SilentlyContinue }
+        try { Assert-Node; Push-Location frontend; npm run dev -- --host 127.0.0.1 } finally { Pop-Location; Stop-Process -Id $api.Id -ErrorAction SilentlyContinue }
     }
     "check" {
         & $venvPy -m pytest backend/tests -q -p no:cacheprovider; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
