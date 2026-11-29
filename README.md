@@ -27,6 +27,12 @@ If script execution is blocked, use `powershell -ExecutionPolicy Bypass -File sc
 
 Use `http://127.0.0.1` rather than `localhost`. On some machines `localhost` resolves to IPv6 first, and WSL forwards only IPv4.
 
+### One command (Linux, macOS or WSL)
+```bash
+bash setup-local.sh          # install everything, create .env (offers to save a Gemini key), run checks
+bash setup-local.sh --run    # ...then start the API :8000 and UI :5173
+```
+
 ### Inside WSL directly
 ```bash
 bash scripts/wsl/setup.sh

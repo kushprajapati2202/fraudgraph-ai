@@ -18,8 +18,10 @@ uv pip install --python "$VENV_DIR/bin/python" -r requirements-dev.txt
 
 if [ ! -x "$NODE_DIR/bin/node" ] || [ "$("$NODE_DIR/bin/node" --version)" != "$NODE_VERSION" ]; then
   echo "==> Installing Node $NODE_VERSION into $NODE_DIR"
+  case "$(uname -s)" in Darwin) node_os=darwin ;; *) node_os=linux ;; esac
+  case "$(uname -m)" in arm64|aarch64) node_arch=arm64 ;; *) node_arch=x64 ;; esac
   rm -rf "$NODE_DIR" && mkdir -p "$NODE_DIR"
-  curl -fsSL "https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-linux-x64.tar.xz" | tar -xJ -C "$NODE_DIR" --strip-components=1
+  curl -fsSL "https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-$node_os-$node_arch.tar.xz" | tar -xJ -C "$NODE_DIR" --strip-components=1
 fi
 
 echo "==> Installing frontend dependencies (Linux build of node_modules)"
