@@ -8,6 +8,15 @@ FraudGraph AI is a human-in-the-loop prototype for investigating connected trans
 
 ## Quick start (local)
 
+### Windows: one command
+```powershell
+.\setup.cmd          # works from PowerShell, cmd or a double-click
+```
+It checks the machine and picks the route itself: **WSL** if a Linux distro is installed; otherwise **native Windows** with the Python 3.12 and Node 20+ already there; otherwise it installs both with `winget` first. Then it offers to save a Gemini key in `.env`, runs the tests and build, and offers to start the app on http://127.0.0.1:5173. Options: `-Run` (start without asking), `-SkipChecks`, `-Mode wsl|native` (force a route), `-DryRun` (only show the plan).
+
+On Linux, macOS or WSL the equivalent is `bash setup-local.sh` (see below).
+
+### Windows: individual commands
 There's one entry point for Windows, `scripts\windows\fg.ps1`. By default it runs everything **inside WSL (Ubuntu)**, so nothing needs installing on Windows. It installs into your Linux home directory without sudo:
 - `uv` in `~/.local/bin`
 - a Python 3.12 virtualenv in `~/.venvs/fraudgraph`
