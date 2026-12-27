@@ -9,6 +9,7 @@ router = APIRouter(tags=["health"])
 
 @router.get("/health")
 def health() -> dict:
+    """Liveness plus the dataset, rule and prompt versions shown in Settings."""
     with connect() as conn:
         loaded = dataset.is_loaded(conn)
         dataset_version = get_meta(conn, "dataset_version") if loaded else None
