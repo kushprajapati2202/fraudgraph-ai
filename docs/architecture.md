@@ -102,3 +102,4 @@ The prototype runs as one Cloud Run instance on purpose: it keeps the free-trial
 - The Pub/Sub push endpoint requires a secret token, acknowledges malformed messages instead of retrying them forever, and is idempotent: the transfer ID is reserved at publish time, so a redelivery is recorded as a duplicate.
 - Errors use the `{"error": {code, message, details}}` envelope. Unhandled errors return a request ID and no stack trace.
 - `/api/health` reports only whether Gemini is configured, never the key.
+- `/api/rules` returns the active rule set (`rule_version`, `bands`, `case_min_score`) so analysts can see which rules scored a case.
